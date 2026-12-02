@@ -1,0 +1,45 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: burrito-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: burrito_party
+      MYSQL_USER: burrito
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro,Z
+    networks:
+      - burrito-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build: ./backend
+    container_name: burrito-api
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_USER: burrito
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: burrito_party
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    expose:
+      - "3000"
+    networks:
+      - burrito-net
+
+volumes:
+  mysql_data:
+
+networks:
+  burrito-net:
+    name: burrito-net
