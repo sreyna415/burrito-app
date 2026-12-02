@@ -50,18 +50,7 @@ const menu = [
   'C. Beans, Rice, Lettuce, Tomato & Salsa Burrito',
   'G. Tofu Ranchero Burrito',
   'H. Grilled Vegetables Burrito',
-  'K. Beans, Cheese & Salsa Burrito',
-  'Meat Burrito Bowl',
-  'Seafood Burrito Bowl',
-  'Vegetarian Burrito Bowl',
-  'Super Taco',
-  'Classic Taco',
-  'Taco Deluxe',
-  'Taco Especial',
-  '3 Taco Deal',
-  'Taco Dinner (1 Taco)',
-  'Taco Dinner (2 Tacos)',
-  'Taco Dinner (3 Tacos)'
+  'K. Beans, Cheese & Salsa Burrito'
 ]
 
 app.get('/api/health', async (req, res) => {
@@ -91,7 +80,7 @@ app.post('/api/orders', async (req, res) => {
   const notes = String(req.body.notes || '').trim()
 
   if (!name || name.length > 80 || !menu.includes(choice) || notes.length > 500) {
-    return res.status(400).json({ error: 'Please provide a valid name, menu item, and notes.' })
+    return res.status(400).json({ error: 'Please provide a valid name, burrito choice, and notes.' })
   }
 
   try {
@@ -215,7 +204,7 @@ app.get('/api/admin/export.csv', requireAdmin, async (req, res) => {
       '"' + String(value ?? '').replace(/"/g, '""') + '"'
 
     const rows = [
-      ['Order ID', 'Name', 'Pancho Villa Menu Item', 'Special Instructions'],
+      ['Order ID', 'Name', 'Burrito', 'Options & Special Instructions'],
       ...orders.map(order => [order.id, order.name, order.choice, order.notes])
     ]
 

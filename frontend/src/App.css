@@ -141,29 +141,6 @@ h2 {
   gap: 15px;
 }
 
-.menu-filter {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 18px;
-}
-.menu-filter-label {
-  color: #526154;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1.2px;
-}
-.menu-filter select {
-  width: auto;
-  min-width: 150px;
-  padding: 11px 13px;
-  border: 1px solid #dedbd2;
-  background: #fffdf9;
-  color: #293c31;
-  font: inherit;
-  font-size: 13px;
-}
-
 .menu-item {
   text-align: left;
   padding: 22px;
@@ -188,8 +165,61 @@ h2 {
 .menu-item strong { font-family: Georgia, serif; font-size: 19px; margin: 8px 0; }
 .food-description { color: #85837a; font-size: 12px; line-height: 1.6; }
 .food-price { color: #294536; font-weight: 900; font-size: 14px; }
-.food-category { margin-top: 7px; font-size: 9px; color: #9b6747; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
 .choose-label { margin-top: auto; padding-top: 18px; color: #956342; font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+
+.customization-panel {
+  margin-top: 24px;
+  padding: 23px;
+  border: 1px solid #e9e4da;
+  background: #fffdf9;
+}
+.customization-heading h3 {
+  margin: 8px 0 18px;
+  color: #293c31;
+  font: 500 25px Georgia, serif;
+}
+.option-group {
+  min-width: 0;
+  margin: 18px 0 0;
+  padding: 15px 0 0;
+  border: 0;
+  border-top: 1px solid #eee9df;
+}
+.option-group legend {
+  padding: 0;
+  color: #526154;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #e9e4da;
+  background: white;
+  color: #293c31;
+  font-size: 13px;
+  cursor: pointer;
+}
+.checkbox-option input[type="checkbox"],
+.checkbox-option input[type="radio"] {
+  width: 17px;
+  min-width: 17px;
+  height: 17px;
+  margin: 0;
+  padding: 0;
+  accent-color: #294536;
+}
+.checkbox-option small { color: #88877f; }
+.other-meat-input { margin-top: 12px; }
 
 .form-divider { height: 1px; background: #eee9df; margin: 28px 0; }
 .menu-price-note { margin: -12px 0 22px; color: #77766e; font-size: 12px; line-height: 1.5; }
@@ -269,8 +299,8 @@ footer a { color: #8b897f; text-decoration: none; }
   .hero-art { display: none; }
   .menu-grid { grid-template-columns: 1fr; }
   .menu-item { min-height: 185px; }
-  .menu-filter { align-items: flex-start; flex-direction: column; }
-  .menu-filter select { width: 100%; }
+  .checkbox-grid { grid-template-columns: 1fr; }
+  .customization-panel { padding: 17px; }
   .order-card { padding: 17px; }
   .count-grid { gap: 7px; }
   .count-card { padding: 12px; }

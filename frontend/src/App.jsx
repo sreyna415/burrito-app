@@ -22,25 +22,30 @@ const menu = [
   { name: 'G. Tofu Ranchero Burrito', category: 'Burrito', price: 12.95, emoji: '🌱', description: 'Tofu ranchero with rice, beans, and salsa.' },
   { name: 'H. Grilled Vegetables Burrito', category: 'Burrito', price: 12.95, emoji: '🥬', description: 'Grilled vegetables with rice, beans, and salsa.' },
   { name: 'K. Beans, Cheese & Salsa Burrito', category: 'Burrito', price: 9.85, emoji: '🌯', description: 'Beans, cheese, and salsa.' },
-  { name: 'Meat Burrito Bowl', category: 'Bowl', price: 11.95, emoji: '🥣', description: 'A burrito bowl with your choice of meat.' },
-  { name: 'Seafood Burrito Bowl', category: 'Bowl', price: 14.95, emoji: '🥣', description: 'Seafood burrito bowl.' },
-  { name: 'Vegetarian Burrito Bowl', category: 'Bowl', price: 10.35, emoji: '🥣', description: 'Vegetarian burrito bowl.' },
-  { name: 'Super Taco', category: 'Taco', price: 5.50, emoji: '🌮', description: 'Meat, beans, cheese, guacamole, sour cream, lettuce, tomato, and salsa.' },
-  { name: 'Classic Taco', category: 'Taco', price: 4.00, emoji: '🌮', description: 'Beans, meat, and salsa.' },
-  { name: 'Taco Deluxe', category: 'Taco', price: 4.45, emoji: '🌮', description: 'Beans, meat, cheese, and salsa.' },
-  { name: 'Taco Especial', category: 'Taco', price: 5.15, emoji: '🌮', description: 'Beans, meat, cheese, guacamole, and salsa.' },
-  { name: '3 Taco Deal', category: 'Taco', price: 11.00, emoji: '🌮', description: 'Three tacos with beans, meat, and salsa.' },
-  { name: 'Taco Dinner (1 Taco)', category: 'Taco', price: 7.95, emoji: '🌮', description: 'One taco served with rice and beans.' },
-  { name: 'Taco Dinner (2 Tacos)', category: 'Taco', price: 11.95, emoji: '🌮', description: 'Two tacos served with rice and beans.' },
-  { name: 'Taco Dinner (3 Tacos)', category: 'Taco', price: 15.95, emoji: '🌮', description: 'Three tacos served with rice and beans.' },
 ]
+
+const meatChoiceBurritos = new Set([
+  'Super Burrito Supreme',
+  'Especial Burrito',
+  'Deluxe Burrito (Cheese Added)',
+  'Regular Burrito',
+  'Baby Junior Burrito',
+  'El Dos Carnes Burrito (Pick Two Meats)',
+  'Just The Meat Burrito (All Meat)'
+])
+
+const meatOptions = ['Chicken Asada', 'Spicy Chicken (red sauce)', 'Chile Verde Chicken', 'Other']
+const burritoAddOns = ['Make it super', 'Make it mojado', 'Extra cheese', 'Extra guacamole', 'Extra sour cream', 'Extra lettuce', 'Extra tomato', 'Salsa on the side']
 
 function App() {
   const [orders, setOrders] = useState([])
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [choice, setChoice] = useState('')
-  const [categoryFilter, setCategoryFilter] = useState('All')
+  const [meatChoices, setMeatChoices] = useState([])
+  const [otherMeat, setOtherMeat] = useState('')
+  const [tortillaChoice, setTortillaChoice] = useState('Flour tortilla')
+  const [selectedAddOns, setSelectedAddOns] = useState([])
   const [notes, setNotes] = useState('')
   const [message, setMessage] = useState('')
   const [loadingOrders, setLoadingOrders] = useState(true)
@@ -48,6 +53,22 @@ function App() {
   const [adminToken, setAdminToken] = useState('')
   const [adminPassword, setAdminPassword] = useState('')
   const [adminMessage, setAdminMessage] = useState('')
+  const selectedBurrito = menu.find(item => item.name === choice)
+
+  function selectBurrito(item) {
+    setChoice(item.name)
+    setMeatChoices([])
+    setOtherMeat('')
+    setTortillaChoice('Flour tortilla')
+    setSelectedAddOns([])
+    setMessage('')
+  }
+
+  function toggleOption(option, selected, setSelected) {
+    setSelected(current => selected
+      ? current.filter(item => item !== option)
+      : [...current, option])
+  }
 
   // Load orders directly from MySQL through the API.
   useEffect(() => {
@@ -218,9 +239,6 @@ function App() {
     ...item,
     count: orders.filter(order => order.choice === item.name).length
   })).filter(item => item.count > 0)
-  const visibleMenu = categoryFilter === 'All'
-    ? menu
-    : menu.filter(item => item.category === categoryFilter)
 
   // Submit orders to the backend and save them in MySQL.
   async function submitOrder(e) {
@@ -237,11 +255,32 @@ function App() {
     }
 
     if (!choice) {
-      setMessage('Please choose a menu item.')
+      setMessage('Please choose a burrito.')
+      return
+    }
+
+    const requiredMeatCount = choice === 'El Dos Carnes Burrito (Pick Two Meats)' ? 2 : 1
+    if (meatChoiceBurritos.has(choice) && meatChoices.length !== requiredMeatCount) {
+      setMessage(`Please select ${requiredMeatCount === 2 ? 'two meats' : 'a meat choice'} for your burrito.`)
+      return
+    }
+
+    if (meatChoices.includes('Other') && !otherMeat.trim()) {
+      setMessage('Please enter your meat choice.')
       return
     }
 
     if (submitting || loadingOrders) return
+
+    const selectedMeats = meatChoices.map(meat =>
+      meat === 'Other' ? otherMeat.trim() : meat
+    )
+    const orderOptions = [
+      ...(meatChoiceBurritos.has(choice) ? [`Meat: ${selectedMeats.join(', ')}`] : []),
+      `Tortilla: ${tortillaChoice}`,
+      ...(selectedAddOns.length ? [`Options: ${selectedAddOns.join(', ')}`] : []),
+      ...(notes.trim() ? [`Instructions: ${notes.trim()}`] : [])
+    ].join(' | ')
 
     setSubmitting(true)
 
@@ -254,7 +293,7 @@ function App() {
         body: JSON.stringify({
           name: fullName,
           choice,
-          notes: notes.trim()
+          notes: orderOptions
         })
       })
 
@@ -270,6 +309,10 @@ function App() {
       setFirstName('')
       setLastName('')
       setChoice('')
+      setMeatChoices([])
+      setOtherMeat('')
+      setTortillaChoice('Flour tortilla')
+      setSelectedAddOns([])
       setNotes('')
       setMessage(`Your Pancho Villa order has been saved! Order #${data.id}.`)
 
@@ -333,8 +376,8 @@ function App() {
         <div className="hero-content">
           <span className="eyebrow">MISSION DISTRICT · SAN FRANCISCO</span>
           <h1>Order from<br /><span>Pancho Villa.</span></h1>
-          <p>Choose your meal from Pancho Villa's San Francisco menu and join the group order.</p>
-          <a href="#order" className="hero-button">CHOOSE YOUR MEAL ↓</a>
+          <p>Choose a burrito from Pancho Villa's San Francisco menu and join the group order.</p>
+          <a href="#order" className="hero-button">CHOOSE YOUR BURRITO ↓</a>
         </div>
         <div className="hero-art">
           <div className="art-circle">🌯</div>
@@ -348,47 +391,115 @@ function App() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">PANCHO VILLA · SAN FRANCISCO</span>
-            <h2>Pick your meal.</h2>
-            <p>Choose one menu item. Add your meat or other preferences in the notes.</p>
+            <h2>Pick your burrito.</h2>
+            <p>Choose a burrito, then customize it before adding your name.</p>
           </div>
           <span className="menu-count">{menu.length} OPTIONS</span>
         </div>
 
         <form className="order-card" onSubmit={submitOrder}>
-          <div className="menu-filter">
-            <label className="menu-filter-label" htmlFor="menuCategory">SHOW MENU</label>
-            <select id="menuCategory" value={categoryFilter} onChange={e => { setCategoryFilter(e.target.value); setChoice('') }}>
-              {['All', 'Burrito', 'Bowl', 'Taco'].map(category => (
-                <option key={category} value={category}>{category === 'All' ? 'All items' : `${category}s`}</option>
-              ))}
-            </select>
-          </div>
-
           <div className="menu-grid">
-            {visibleMenu.map((item, index) => (
+            {menu.map((item, index) => (
               <button
                 type="button"
                 key={item.name}
                 className={`menu-item ${choice === item.name ? 'selected' : ''}`}
-                onClick={() => setChoice(item.name)}
+                onClick={() => selectBurrito(item)}
               >
                 <span className="food-emoji">{item.emoji}</span>
                 <span className="food-number">{String(index + 1).padStart(2, '0')}</span>
                 <strong>{item.name}</strong>
                 <span className="food-price">${item.price.toFixed(2)}</span>
                 <span className="food-description">{item.description}</span>
-                <span className="food-category">{item.category}</span>
                 <span className="choose-label">
-                  {choice === item.name ? '✓ SELECTED' : 'SELECT ITEM'}
+                  {choice === item.name ? '✓ SELECTED' : 'SELECT BURRITO'}
                 </span>
               </button>
             ))}
           </div>
 
+          {selectedBurrito && (
+            <section className="customization-panel" aria-labelledby="customize-burrito-title">
+              <div className="customization-heading">
+                <span className="eyebrow">YOUR SELECTION</span>
+                <h3 id="customize-burrito-title">Customize your {selectedBurrito.name}</h3>
+              </div>
+
+              {meatChoiceBurritos.has(choice) && (
+                <fieldset className="option-group">
+                  <legend>MEAT CHOICE{choice === 'El Dos Carnes Burrito (Pick Two Meats)' ? ' · CHECK TWO' : ' · CHECK ONE'}</legend>
+                  <div className="checkbox-grid">
+                    {meatOptions.map((option, index) => (
+                      <label className="checkbox-option" key={option} htmlFor={`meat-choice-${index}`}>
+                        <input
+                          id={`meat-choice-${index}`}
+                          type="checkbox"
+                          checked={meatChoices.includes(option)}
+                          disabled={!meatChoices.includes(option) && meatChoices.length >= (choice === 'El Dos Carnes Burrito (Pick Two Meats)' ? 2 : 1)}
+                          onChange={() => toggleOption(option, meatChoices.includes(option), setMeatChoices)}
+                        />
+                        <span>{option === 'Other' ? 'Other meat' : option}</span>
+                      </label>
+                    ))}
+                  </div>
+                  {meatChoices.includes('Other') && (
+                    <input
+                      className="other-meat-input"
+                      value={otherMeat}
+                      onChange={e => setOtherMeat(e.target.value)}
+                      placeholder="Enter other meat choice"
+                      maxLength={60}
+                      required
+                    />
+                  )}
+                </fieldset>
+              )}
+
+              <fieldset className="option-group">
+                <legend>TORTILLA</legend>
+                <div className="checkbox-grid">
+                  {[
+                    ['Flour tortilla', 'included'],
+                    ['Spinach tortilla', '+$1'],
+                    ['Whole wheat tortilla', '+$1']
+                  ].map(([option, price], index) => (
+                    <label className="checkbox-option" key={option} htmlFor={`tortilla-choice-${index}`}>
+                      <input
+                        id={`tortilla-choice-${index}`}
+                        type="radio"
+                        name="tortillaChoice"
+                        checked={tortillaChoice === option}
+                        onChange={() => setTortillaChoice(option)}
+                      />
+                      <span>{option} <small>{price}</small></span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset className="option-group">
+                <legend>OTHER OPTIONS · CHECK ANY</legend>
+                <div className="checkbox-grid">
+                  {burritoAddOns.map((option, index) => (
+                    <label className="checkbox-option" key={option} htmlFor={`burrito-option-${index}`}>
+                      <input
+                        id={`burrito-option-${index}`}
+                        type="checkbox"
+                        checked={selectedAddOns.includes(option)}
+                        onChange={() => toggleOption(option, selectedAddOns.includes(option), setSelectedAddOns)}
+                      />
+                      <span>{option}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </section>
+          )}
+
           <div className="form-divider" />
 
           <p className="menu-price-note">This list collects everyone's choices for the organizer. It does not submit an order or take payment. <a href="https://www.sfpanchovilla.com/online-ordering" target="_blank" rel="noreferrer">Place the restaurant order online ↗</a></p>
-          <p className="menu-price-note">Prices are the restaurant's listed base prices. Add meat, tortilla, salsa, or other choices in the notes; options may cost extra.</p>
+          <p className="menu-price-note">Prices are the restaurant's listed base prices. Some choices may cost extra; see your selections in the group order below.</p>
 
           <div className="form-fields">
             <div className="field">
@@ -418,14 +529,14 @@ function App() {
             </div>
 
             <div className="field">
-              <label htmlFor="notes">MEAT CHOICE, SPECIAL INSTRUCTIONS / ALLERGIES</label>
+              <label htmlFor="notes">SPECIAL INSTRUCTIONS / ALLERGIES</label>
               <textarea
                 id="notes"
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
-                placeholder="Add meat choice, tortilla preference, or other requests (optional)"
+                placeholder="Anything else the restaurant should know? (optional)"
                 rows={3}
-                maxLength={500}
+                maxLength={220}
               />
             </div>
           </div>
@@ -441,10 +552,10 @@ function App() {
               ? 'LOADING ORDERS...'
               : submitting
                 ? 'SAVING YOUR ORDER...'
-                : 'ADD MY MEAL →'}
+                : 'ADD MY BURRITO →'}
           </button>
 
-          <p className="form-footnote">ONE PERSON · ONE MEAL · PANCHO VILLA, SAN FRANCISCO</p>
+          <p className="form-footnote">ONE PERSON · ONE BURRITO · PANCHO VILLA, SAN FRANCISCO</p>
         </form>
 
         <section className="roster">
@@ -452,11 +563,11 @@ function App() {
             <div>
               <span className="eyebrow">GROUP ORDER</span>
               <h2>Who's ordering?</h2>
-              <p>See the meals everyone has chosen.</p>
+              <p>See which burritos everyone has chosen.</p>
             </div>
             <div className="total-count">
               <strong>{orders.length}</strong>
-              <span>MEALS</span>
+              <span>BURRITOS</span>
             </div>
           </div>
 
@@ -479,7 +590,7 @@ function App() {
             {loadingOrders ? (
               <p className="empty-state">Loading guest list...</p>
             ) : orders.length === 0 ? (
-              <p className="empty-state">No meals chosen yet. Start the group order!</p>
+              <p className="empty-state">No burritos chosen yet. Start the group order!</p>
             ) : (
               orders.map((order, index) => (
                 <div className="roster-row" key={order.id}>
@@ -490,7 +601,7 @@ function App() {
                   <span className="roster-choice">{order.choice}</span>
                   <span>{Number(order.completed) ? 'COMPLETED' : 'PENDING'}</span>
                   {order.notes && (
-                    <span className="roster-notes">NOTE: {order.notes}</span>
+                    <span className="roster-notes">OPTIONS / NOTES: {order.notes}</span>
                   )}
                   {adminToken && (
                     <>
