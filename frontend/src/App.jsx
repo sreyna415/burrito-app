@@ -391,7 +391,7 @@ function App() {
         <div className="hero-content">
           <span className="eyebrow">GLIDE · TENDERLOIN · SAN FRANCISCO</span>
           <h1>Holiday<br /><span>Burrito Party.</span></h1>
-          <p>Choose a burrito from Pancho Villa's San Francisco menu and join the Glide Tenderloin holiday group order.</p>
+          <p>Choose a burrito from Pancho Villa's San Francisco menu and join the Glide holiday group order.</p>
           <a href="#order" className="hero-button">CHOOSE YOUR BURRITO ↓</a>
         </div>
         <div className="hero-art">
