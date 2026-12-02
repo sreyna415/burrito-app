@@ -31,9 +31,37 @@ const pool = mysql.createPool({
 })
 
 const menu = [
-  'Fried Chicken Burrito',
-  'Bulgogi Burrito',
-  'Gangjung Fried Chicken Burrito'
+  'Super Burrito Supreme',
+  'Especial Burrito',
+  'Deluxe Burrito (Cheese Added)',
+  'Regular Burrito',
+  'Baby Junior Burrito',
+  'El Dos Carnes Burrito (Pick Two Meats)',
+  'Just The Meat Burrito (All Meat)',
+  'Grilled Garlic Prawns Burrito',
+  'Baja Fish Burrito',
+  'Steak & Prawns Burrito',
+  'Grilled Salmon Burrito',
+  'E. Super Vegetarian Burrito',
+  'F. Chile Relleno Burrito',
+  'D. Beans, Rice, Avocado, Lettuce, Tomato & Salsa Burrito',
+  'A. Beans & Rice Burrito',
+  'B. Beans, Rice & Cheese Burrito',
+  'C. Beans, Rice, Lettuce, Tomato & Salsa Burrito',
+  'G. Tofu Ranchero Burrito',
+  'H. Grilled Vegetables Burrito',
+  'K. Beans, Cheese & Salsa Burrito',
+  'Meat Burrito Bowl',
+  'Seafood Burrito Bowl',
+  'Vegetarian Burrito Bowl',
+  'Super Taco',
+  'Classic Taco',
+  'Taco Deluxe',
+  'Taco Especial',
+  '3 Taco Deal',
+  'Taco Dinner (1 Taco)',
+  'Taco Dinner (2 Tacos)',
+  'Taco Dinner (3 Tacos)'
 ]
 
 app.get('/api/health', async (req, res) => {
@@ -63,7 +91,7 @@ app.post('/api/orders', async (req, res) => {
   const notes = String(req.body.notes || '').trim()
 
   if (!name || name.length > 80 || !menu.includes(choice) || notes.length > 500) {
-    return res.status(400).json({ error: 'Please provide a valid name, burrito choice, and notes.' })
+    return res.status(400).json({ error: 'Please provide a valid name, menu item, and notes.' })
   }
 
   try {
@@ -187,14 +215,14 @@ app.get('/api/admin/export.csv', requireAdmin, async (req, res) => {
       '"' + String(value ?? '').replace(/"/g, '""') + '"'
 
     const rows = [
-      ['Order ID', 'Name', 'Burrito', 'Special Instructions'],
+      ['Order ID', 'Name', 'Pancho Villa Menu Item', 'Special Instructions'],
       ...orders.map(order => [order.id, order.name, order.choice, order.notes])
     ]
 
     const csv = rows.map(row => row.map(escapeCsv).join(',')).join('\r\n')
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8')
-    res.setHeader('Content-Disposition', 'attachment; filename="burrito-orders.csv"')
+    res.setHeader('Content-Disposition', 'attachment; filename="pancho-villa-group-order.csv"')
     res.send('\uFEFF' + csv)
   } catch (error) {
     console.error(error)
@@ -203,5 +231,5 @@ app.get('/api/admin/export.csv', requireAdmin, async (req, res) => {
 })
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Holiday Burrito API listening on port ${PORT}`)
+  console.log(`Pancho Villa group order API listening on port ${PORT}`)
 })

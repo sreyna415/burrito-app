@@ -2,21 +2,37 @@ import { useEffect, useState } from 'react'
 import './App.css'
 
 const menu = [
-  {
-    name: 'Fried Chicken Burrito',
-    emoji: '🌯',
-    description: 'Crispy chicken wrapped up for the holidays.'
-  },
-  {
-    name: 'Bulgogi Burrito',
-    emoji: '🌯',
-    description: 'Savory Korean-style marinated beef.'
-  },
-  {
-    name: 'Gangjung Fried Chicken Burrito',
-    emoji: '🌯',
-    description: 'Sweet, spicy and crispy Korean fried chicken.'
-  },
+  { name: 'Super Burrito Supreme', category: 'Burrito', price: 16.90, emoji: '🌯', description: 'Meat, rice, beans, cheese, guacamole, sour cream, lettuce, tomato, and salsa.' },
+  { name: 'Especial Burrito', category: 'Burrito', price: 14.95, emoji: '🌯', description: 'Meat, rice, beans, cheese, guacamole, and salsa.' },
+  { name: 'Deluxe Burrito (Cheese Added)', category: 'Burrito', price: 13.40, emoji: '🌯', description: 'Meat, rice, beans, cheese, and salsa.' },
+  { name: 'Regular Burrito', category: 'Burrito', price: 11.95, emoji: '🌯', description: 'Meat, rice, beans, and salsa.' },
+  { name: 'Baby Junior Burrito', category: 'Burrito', price: 10.50, emoji: '🌯', description: 'A smaller burrito with meat, rice, beans, and salsa.' },
+  { name: 'El Dos Carnes Burrito (Pick Two Meats)', category: 'Burrito', price: 12.90, emoji: '🌯', description: 'Two meats, rice, beans, and salsa.' },
+  { name: 'Just The Meat Burrito (All Meat)', category: 'Burrito', price: 14.25, emoji: '🌯', description: 'Meat and salsa.' },
+  { name: 'Grilled Garlic Prawns Burrito', category: 'Burrito', price: 13.65, emoji: '🌯', description: 'Garlic prawns with rice, beans, and salsa.' },
+  { name: 'Baja Fish Burrito', category: 'Burrito', price: 16.50, emoji: '🌯', description: 'Fish with rice, beans, and salsa.' },
+  { name: 'Steak & Prawns Burrito', category: 'Burrito', price: 19.85, emoji: '🌯', description: 'Steak and prawns with rice, beans, and salsa.' },
+  { name: 'Grilled Salmon Burrito', category: 'Burrito', price: 17.90, emoji: '🌯', description: 'Grilled salmon with rice, beans, and salsa.' },
+  { name: 'E. Super Vegetarian Burrito', category: 'Burrito', price: 14.95, emoji: '🥑', description: 'Rice, beans, cheese, guacamole, sour cream, lettuce, tomato, and salsa.' },
+  { name: 'F. Chile Relleno Burrito', category: 'Burrito', price: 16.95, emoji: '🌶️', description: 'Roasted poblano filled with Monterey Jack, rice, beans, and salsa.' },
+  { name: 'D. Beans, Rice, Avocado, Lettuce, Tomato & Salsa Burrito', category: 'Burrito', price: 12.95, emoji: '🥑', description: 'Beans, rice, avocado, lettuce, tomato, and salsa.' },
+  { name: 'A. Beans & Rice Burrito', category: 'Burrito', price: 9.35, emoji: '🌯', description: 'Beans and rice.' },
+  { name: 'B. Beans, Rice & Cheese Burrito', category: 'Burrito', price: 10.95, emoji: '🌯', description: 'Beans, rice, and cheese.' },
+  { name: 'C. Beans, Rice, Lettuce, Tomato & Salsa Burrito', category: 'Burrito', price: 10.95, emoji: '🥬', description: 'Beans, rice, lettuce, tomato, and salsa.' },
+  { name: 'G. Tofu Ranchero Burrito', category: 'Burrito', price: 12.95, emoji: '🌱', description: 'Tofu ranchero with rice, beans, and salsa.' },
+  { name: 'H. Grilled Vegetables Burrito', category: 'Burrito', price: 12.95, emoji: '🥬', description: 'Grilled vegetables with rice, beans, and salsa.' },
+  { name: 'K. Beans, Cheese & Salsa Burrito', category: 'Burrito', price: 9.85, emoji: '🌯', description: 'Beans, cheese, and salsa.' },
+  { name: 'Meat Burrito Bowl', category: 'Bowl', price: 11.95, emoji: '🥣', description: 'A burrito bowl with your choice of meat.' },
+  { name: 'Seafood Burrito Bowl', category: 'Bowl', price: 14.95, emoji: '🥣', description: 'Seafood burrito bowl.' },
+  { name: 'Vegetarian Burrito Bowl', category: 'Bowl', price: 10.35, emoji: '🥣', description: 'Vegetarian burrito bowl.' },
+  { name: 'Super Taco', category: 'Taco', price: 5.50, emoji: '🌮', description: 'Meat, beans, cheese, guacamole, sour cream, lettuce, tomato, and salsa.' },
+  { name: 'Classic Taco', category: 'Taco', price: 4.00, emoji: '🌮', description: 'Beans, meat, and salsa.' },
+  { name: 'Taco Deluxe', category: 'Taco', price: 4.45, emoji: '🌮', description: 'Beans, meat, cheese, and salsa.' },
+  { name: 'Taco Especial', category: 'Taco', price: 5.15, emoji: '🌮', description: 'Beans, meat, cheese, guacamole, and salsa.' },
+  { name: '3 Taco Deal', category: 'Taco', price: 11.00, emoji: '🌮', description: 'Three tacos with beans, meat, and salsa.' },
+  { name: 'Taco Dinner (1 Taco)', category: 'Taco', price: 7.95, emoji: '🌮', description: 'One taco served with rice and beans.' },
+  { name: 'Taco Dinner (2 Tacos)', category: 'Taco', price: 11.95, emoji: '🌮', description: 'Two tacos served with rice and beans.' },
+  { name: 'Taco Dinner (3 Tacos)', category: 'Taco', price: 15.95, emoji: '🌮', description: 'Three tacos served with rice and beans.' },
 ]
 
 function App() {
@@ -24,6 +40,7 @@ function App() {
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [choice, setChoice] = useState('')
+  const [categoryFilter, setCategoryFilter] = useState('All')
   const [notes, setNotes] = useState('')
   const [message, setMessage] = useState('')
   const [loadingOrders, setLoadingOrders] = useState(true)
@@ -117,7 +134,7 @@ function App() {
       const link = document.createElement('a')
 
       link.href = url
-      link.download = 'burrito-orders.csv'
+      link.download = 'pancho-villa-group-order.csv'
       document.body.appendChild(link)
       link.click()
       link.remove()
@@ -200,7 +217,10 @@ function App() {
   const counts = menu.map(item => ({
     ...item,
     count: orders.filter(order => order.choice === item.name).length
-  }))
+  })).filter(item => item.count > 0)
+  const visibleMenu = categoryFilter === 'All'
+    ? menu
+    : menu.filter(item => item.category === categoryFilter)
 
   // Submit orders to the backend and save them in MySQL.
   async function submitOrder(e) {
@@ -217,7 +237,7 @@ function App() {
     }
 
     if (!choice) {
-      setMessage('Please choose a burrito.')
+      setMessage('Please choose a menu item.')
       return
     }
 
@@ -251,7 +271,7 @@ function App() {
       setLastName('')
       setChoice('')
       setNotes('')
-      setMessage(`Your burrito order has been saved! Order #${data.id}.`)
+      setMessage(`Your Pancho Villa order has been saved! Order #${data.id}.`)
 
     } catch (error) {
       setMessage(error.message || 'Something went wrong. Please try again.')
@@ -265,9 +285,11 @@ function App() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-icon">🌯</span>
-          <span>HOLIDAY BURRITO PARTY</span>
+          <span>PANCHO VILLA · GROUP ORDER</span>
         </div>
-        <span className="event-label">THE HOLIDAY EDITION</span>
+        <a className="event-label restaurant-link" href="https://www.sfpanchovilla.com/online-ordering" target="_blank" rel="noreferrer">
+          PANCHO VILLA · 3071 16TH ST, SF ↗
+        </a>
       </header>
 
       <section style={{ maxWidth: '1100px', margin: '0 auto', padding: '12px 24px' }}>
@@ -309,32 +331,41 @@ function App() {
 
       <section className="hero">
         <div className="hero-content">
-          <span className="eyebrow">GOOD FOOD. GOOD PEOPLE. GOOD TIMES.</span>
-          <h1>Let's get this<br /><span>burrito party</span> started.</h1>
-          <p>Choose your burrito, add your name, and you're on the list. It's that easy.</p>
-          <a href="#order" className="hero-button">ORDER YOUR BURRITO ↓</a>
+          <span className="eyebrow">MISSION DISTRICT · SAN FRANCISCO</span>
+          <h1>Order from<br /><span>Pancho Villa.</span></h1>
+          <p>Choose your meal from Pancho Villa's San Francisco menu and join the group order.</p>
+          <a href="#order" className="hero-button">CHOOSE YOUR MEAL ↓</a>
         </div>
         <div className="hero-art">
           <div className="art-circle">🌯</div>
           <span className="art-spark spark-one">🌯</span>
           <span className="art-spark spark-two">🌯</span>
-          <span className="art-caption">MADE FOR<br />THE PARTY</span>
+          <span className="art-caption">3071 16TH ST<br />SAN FRANCISCO</span>
         </div>
       </section>
 
       <section className="content" id="order">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">THE MENU</span>
-            <h2>Pick your burrito.</h2>
-            <p>One burrito per person. Choose your favorite.</p>
+            <span className="eyebrow">PANCHO VILLA · SAN FRANCISCO</span>
+            <h2>Pick your meal.</h2>
+            <p>Choose one menu item. Add your meat or other preferences in the notes.</p>
           </div>
-          <span className="menu-count">03 OPTIONS</span>
+          <span className="menu-count">{menu.length} OPTIONS</span>
         </div>
 
         <form className="order-card" onSubmit={submitOrder}>
+          <div className="menu-filter">
+            <label className="menu-filter-label" htmlFor="menuCategory">SHOW MENU</label>
+            <select id="menuCategory" value={categoryFilter} onChange={e => { setCategoryFilter(e.target.value); setChoice('') }}>
+              {['All', 'Burrito', 'Bowl', 'Taco'].map(category => (
+                <option key={category} value={category}>{category === 'All' ? 'All items' : `${category}s`}</option>
+              ))}
+            </select>
+          </div>
+
           <div className="menu-grid">
-            {menu.map((item, index) => (
+            {visibleMenu.map((item, index) => (
               <button
                 type="button"
                 key={item.name}
@@ -342,17 +373,22 @@ function App() {
                 onClick={() => setChoice(item.name)}
               >
                 <span className="food-emoji">{item.emoji}</span>
-                <span className="food-number">0{index + 1}</span>
+                <span className="food-number">{String(index + 1).padStart(2, '0')}</span>
                 <strong>{item.name}</strong>
+                <span className="food-price">${item.price.toFixed(2)}</span>
                 <span className="food-description">{item.description}</span>
+                <span className="food-category">{item.category}</span>
                 <span className="choose-label">
-                  {choice === item.name ? '✓ SELECTED' : 'SELECT BURRITO'}
+                  {choice === item.name ? '✓ SELECTED' : 'SELECT ITEM'}
                 </span>
               </button>
             ))}
           </div>
 
           <div className="form-divider" />
+
+          <p className="menu-price-note">This list collects everyone's choices for the organizer. It does not submit an order or take payment. <a href="https://www.sfpanchovilla.com/online-ordering" target="_blank" rel="noreferrer">Place the restaurant order online ↗</a></p>
+          <p className="menu-price-note">Prices are the restaurant's listed base prices. Add meat, tortilla, salsa, or other choices in the notes; options may cost extra.</p>
 
           <div className="form-fields">
             <div className="field">
@@ -382,12 +418,12 @@ function App() {
             </div>
 
             <div className="field">
-              <label htmlFor="notes">SPECIAL INSTRUCTIONS / ALLERGIES</label>
+              <label htmlFor="notes">MEAT CHOICE, SPECIAL INSTRUCTIONS / ALLERGIES</label>
               <textarea
                 id="notes"
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
-                placeholder="Anything we should know? (Optional)"
+                placeholder="Add meat choice, tortilla preference, or other requests (optional)"
                 rows={3}
                 maxLength={500}
               />
@@ -405,22 +441,22 @@ function App() {
               ? 'LOADING ORDERS...'
               : submitting
                 ? 'SAVING YOUR ORDER...'
-                : 'ADD MY ORDER →'}
+                : 'ADD MY MEAL →'}
           </button>
 
-          <p className="form-footnote">ONE PERSON · ONE BURRITO · ONE GREAT PARTY</p>
+          <p className="form-footnote">ONE PERSON · ONE MEAL · PANCHO VILLA, SAN FRANCISCO</p>
         </form>
 
         <section className="roster">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">THE GUEST LIST</span>
-              <h2>Who's eating?</h2>
-              <p>Here's who's already on the burrito list.</p>
+              <span className="eyebrow">GROUP ORDER</span>
+              <h2>Who's ordering?</h2>
+              <p>See the meals everyone has chosen.</p>
             </div>
             <div className="total-count">
               <strong>{orders.length}</strong>
-              <span>ORDERS</span>
+              <span>MEALS</span>
             </div>
           </div>
 
@@ -436,14 +472,14 @@ function App() {
 
           <div className="roster-list">
             <div className="roster-header">
-              <strong>ORDER ROSTER</strong>
+              <strong>PANCHO VILLA · ORDER LIST</strong>
               <span>{orders.length} PEOPLE</span>
             </div>
 
             {loadingOrders ? (
               <p className="empty-state">Loading guest list...</p>
             ) : orders.length === 0 ? (
-              <p className="empty-state">No orders yet. Be the first!</p>
+              <p className="empty-state">No meals chosen yet. Start the group order!</p>
             ) : (
               orders.map((order, index) => (
                 <div className="roster-row" key={order.id}>
@@ -476,8 +512,8 @@ function App() {
       </section>
 
       <footer>
-        <span>🌯 HOLIDAY BURRITO PARTY</span>
-        <span>GOOD FOOD BRINGS US TOGETHER.</span>
+        <span>🌯 PANCHO VILLA · SAN FRANCISCO</span>
+        <a href="https://www.sfpanchovilla.com/our-menu">VIEW FULL RESTAURANT MENU ↗</a>
       </footer>
     </main>
   )

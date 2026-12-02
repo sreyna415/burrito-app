@@ -1,6 +1,6 @@
-# Holiday Burrito Party
+# Pancho Villa Group Order
 
-A shared burrito ordering app for a small event. Guests can place an order and see the roster. Organizers can mark orders complete, delete an order, and export a CSV.
+A shared group ordering app for Pancho Villa Taqueria in San Francisco. Guests can choose from the restaurant's burritos, bowls, and tacos and see the roster. Organizers can mark orders complete, delete an order, and export a CSV to submit through the restaurant's [online ordering page](https://www.sfpanchovilla.com/online-ordering). The app collects group choices; it does not submit restaurant orders or process payment.
 
 ## Stack
 
