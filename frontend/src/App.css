@@ -389,3 +389,17 @@ input:focus, textarea:focus { outline-color: var(--glide-orange); }
 .count-card strong { color: var(--glide-orange-dark); }
 .roster-notes { color: #b84a00; }
 .delete-button { border-color: #a24436; color: #a24436; }
+.admin-roster-list { margin-bottom: 24px; }
+.admin-bottom-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 42px;
+}
+.admin-bottom-actions .submit-button { width: auto; margin-top: 0; }
+
+@media (max-width: 700px) {
+  .admin-bottom-actions { flex-direction: column; align-items: stretch; }
+  .admin-bottom-actions .submit-button { width: 100%; }
+}
