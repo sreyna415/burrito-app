@@ -353,9 +353,6 @@ function App() {
           <span className="brand-icon">🌯</span>
           <span>PANCHO VILLA · GROUP ORDER</span>
         </div>
-        <a className="event-label restaurant-link" href="https://www.sfpanchovilla.com/online-ordering" target="_blank" rel="noreferrer">
-          PANCHO VILLA · 3071 16TH ST, SF ↗
-        </a>
       </header>
 
       {page === 'menu' && <section style={{ maxWidth: '1100px', margin: '0 auto', padding: '12px 24px' }}>
@@ -401,7 +398,6 @@ function App() {
           <div className="art-circle">🌯</div>
           <span className="art-spark spark-one">🌯</span>
           <span className="art-spark spark-two">🌯</span>
-          <span className="art-caption">3071 16TH ST<br />SAN FRANCISCO</span>
         </div>
       </section>}
 
