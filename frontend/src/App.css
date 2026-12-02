@@ -349,3 +349,43 @@ footer a { color: #8b897f; text-decoration: none; }
   cursor: pointer;
 }
 .delete-button:hover { background: #f8e9e7; }
+
+/* GLIDE inspired orange, white, and charcoal palette. */
+.topbar, footer { border-color: var(--glide-line); }
+.event-label, .menu-count, .eyebrow, .food-number, .choose-label,
+.back-button, .menu-price-note a, .roster-header span, .roster-index,
+footer a { color: var(--glide-orange-dark); }
+.hero { background: var(--glide-orange); color: #fff; }
+.hero .eyebrow { color: #fff3e9; }
+h1 span { color: #ffe0c5; }
+.hero p { color: #fff6ef; }
+.hero-button { background: #fff; color: var(--glide-orange-dark); }
+.hero-button:hover { background: var(--glide-orange-soft); }
+.art-circle { background: #ffe0c5; box-shadow: 0 15px 45px #a8440840; }
+.art-spark { color: #fff1e5; }
+h2, .selected-burrito-summary strong, .customization-heading h3 { color: var(--glide-ink); }
+.section-heading p, .food-description, .selected-burrito-summary p,
+.roster-choice, .count-card small, .form-footnote, .empty-state,
+footer, .menu-price-note { color: var(--glide-muted); }
+.order-card, .menu-item, .checkbox-option, .roster-list { background: #fff; }
+.order-card, .menu-item, .customization-panel, .checkbox-option,
+.roster-list { border-color: var(--glide-line); }
+.menu-item { color: var(--glide-ink); }
+.menu-item:hover, .menu-item.selected { border-color: var(--glide-orange); background: var(--glide-orange-soft); }
+.food-price { color: var(--glide-orange-dark); }
+.customization-panel { background: #fff; }
+.selected-burrito-summary, .count-card, .roster-header { background: var(--glide-soft); }
+.option-group { border-color: var(--glide-line); }
+.option-group legend, .field label { color: var(--glide-orange-dark); }
+.checkbox-option { color: var(--glide-ink); }
+.checkbox-option input[type="checkbox"], .checkbox-option input[type="radio"] { accent-color: var(--glide-orange); }
+.checkbox-option small { color: var(--glide-muted); }
+.form-divider, .roster-row { border-color: var(--glide-line); }
+input, textarea { background: #fff; color: var(--glide-ink); }
+input:focus, textarea:focus { outline-color: var(--glide-orange); }
+.submit-button, .total-count { background: var(--glide-orange); color: #fff; }
+.submit-button:hover { background: var(--glide-orange-dark); }
+.message { background: var(--glide-orange-soft); color: #a84000; }
+.count-card strong { color: var(--glide-orange-dark); }
+.roster-notes { color: #b84a00; }
+.delete-button { border-color: #a24436; color: #a24436; }
