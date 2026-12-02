@@ -2,14 +2,24 @@
   box-sizing: border-box;
 }
 
+:root {
+  --glide-orange: #f36b0b;
+  --glide-orange-dark: #d95700;
+  --glide-ink: #242424;
+  --glide-muted: #737373;
+  --glide-line: #e5e5e5;
+  --glide-soft: #f5f5f5;
+  --glide-orange-soft: #fff3e9;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background: #fbf9f4;
-  color: #293c31;
+  background: #fff;
+  color: var(--glide-ink);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
