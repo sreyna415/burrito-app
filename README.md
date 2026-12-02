@@ -1,6 +1,6 @@
 # Holiday Burrito Party
 
-A shared burrito ordering app for a small event. Guests can place an order, see the roster, and update an eligible order with its private edit code. Organizers can mark orders complete and export a CSV.
+A shared burrito ordering app for a small event. Guests can place an order and see the roster. Organizers can mark orders complete, delete an order, and export a CSV.
 
 ## Stack
 

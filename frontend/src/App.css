@@ -244,60 +244,14 @@ footer {
 }
 
 
-.edit-button, .secondary-button {
+.delete-button {
   padding: 10px 14px;
-  border: 1px solid #294536;
+  border: 1px solid #a24436;
   background: transparent;
-  color: #294536;
+  color: #a24436;
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 1px;
   cursor: pointer;
 }
-.edit-button:hover, .secondary-button:hover { background: #f4efe5; }
-.edit-unavailable { color: #99958b; font-size: 9px; font-weight: 800; letter-spacing: .7px; }
-
-.edit-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(23, 35, 28, .68);
-}
-.edit-modal {
-  position: relative;
-  width: min(100%, 540px);
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
-  padding: 34px;
-  border: 1px solid #e9e4da;
-  border-radius: 6px;
-  background: #fffdf9;
-  box-shadow: 0 20px 70px rgba(0, 0, 0, .24);
-}
-.edit-modal h2 { margin: 10px 42px 14px 0; }
-.edit-modal p { color: #77766e; font-size: 13px; line-height: 1.6; }
-.edit-modal .field { margin-top: 22px; }
-.edit-close {
-  position: absolute;
-  top: 15px;
-  right: 17px;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  background: transparent;
-  color: #526154;
-  font-size: 28px;
-  cursor: pointer;
-}
-.edit-modal-actions { display: flex; gap: 12px; align-items: center; }
-.edit-modal-actions .submit-button { flex: 1; width: auto; }
-.edit-modal-actions .secondary-button { margin-top: 23px; min-height: 52px; }
-
-@media (max-width: 520px) {
-  .edit-modal { padding: 25px 20px; }
-  .edit-modal-actions { align-items: stretch; flex-direction: column; }
-  .edit-modal-actions .secondary-button { margin-top: 0; }
-}
+.delete-button:hover { background: #f8e9e7; }

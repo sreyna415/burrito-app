@@ -31,15 +31,6 @@ function App() {
   const [adminToken, setAdminToken] = useState('')
   const [adminPassword, setAdminPassword] = useState('')
   const [adminMessage, setAdminMessage] = useState('')
-  const [editingOrder, setEditingOrder] = useState(null)
-  const [editCode, setEditCode] = useState('')
-  const [editName, setEditName] = useState('')
-  const [editChoice, setEditChoice] = useState('')
-  const [editNotes, setEditNotes] = useState('')
-  const [editMessage, setEditMessage] = useState('')
-  const [verifyingEdit, setVerifyingEdit] = useState(false)
-  const [savingEdit, setSavingEdit] = useState(false)
-
 
   // Load orders directly from MySQL through the API.
   useEffect(() => {
@@ -138,92 +129,6 @@ function App() {
     }
   }
 
-  function openEditOrder(order) {
-    setEditingOrder({ ...order, verified: false, saved: false })
-    setEditCode('')
-    setEditName('')
-    setEditChoice('')
-    setEditNotes('')
-    setEditMessage('')
-  }
-
-  function closeEditOrder() {
-    if (verifyingEdit || savingEdit) return
-    setEditingOrder(null)
-    setEditCode('')
-    setEditMessage('')
-  }
-
-  async function verifyOrderEdit(e) {
-    e.preventDefault()
-    setEditMessage('')
-
-    if (!editingOrder || !editCode.trim()) {
-      setEditMessage('Enter the private edit code from your order confirmation.')
-      return
-    }
-
-    setVerifyingEdit(true)
-    try {
-      const response = await fetch('/api/orders/' + editingOrder.id + '/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ editCode: editCode.trim() })
-      })
-
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.error || 'Could not verify your edit code.')
-
-      setEditName(data.name)
-      setEditChoice(data.choice)
-      setEditNotes(data.notes || '')
-      setEditingOrder(current => current ? { ...current, verified: true } : current)
-      setEditMessage('')
-    } catch (error) {
-      setEditMessage(error.message)
-    } finally {
-      setVerifyingEdit(false)
-    }
-  }
-
-  async function saveOrderChanges(e) {
-    e.preventDefault()
-    setEditMessage('')
-
-    if (!editingOrder || !editCode.trim() || !editName.trim() || !editChoice) {
-      setEditMessage('Please enter a name and choose a burrito.')
-      return
-    }
-
-    setSavingEdit(true)
-    try {
-      const response = await fetch('/api/orders/' + editingOrder.id, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          editCode: editCode.trim(),
-          name: editName.trim(),
-          choice: editChoice,
-          notes: editNotes.trim()
-        })
-      })
-
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.error || 'Could not update order.')
-
-      setOrders(current => current.map(order =>
-        order.id === data.id ? { ...order, ...data } : order
-      ))
-      setEditingOrder(current => current ? { ...current, saved: true } : current)
-      setEditCode('')
-      setEditMessage('')
-    } catch (error) {
-      setEditMessage(error.message)
-    } finally {
-      setSavingEdit(false)
-    }
-  }
-
   async function markOrderCompleted(id) {
     setAdminMessage('')
     try {
@@ -239,6 +144,29 @@ function App() {
         order.id === id ? { ...order, completed: 1 } : order
       ))
       setAdminMessage(`Order #${id} marked completed.`)
+    } catch (error) {
+      setAdminMessage(error.message)
+    }
+  }
+
+  async function deleteOrder(order) {
+    const confirmed = window.confirm(
+      `Delete order #${order.id} for ${order.name}? This cannot be undone.`
+    )
+    if (!confirmed) return
+
+    setAdminMessage('')
+    try {
+      const response = await fetch(`/api/admin/orders/${order.id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${adminToken}` }
+      })
+
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || 'Could not delete order.')
+
+      setOrders(current => current.filter(item => item.id !== order.id))
+      setAdminMessage(`Order #${order.id} deleted.`)
     } catch (error) {
       setAdminMessage(error.message)
     }
@@ -298,7 +226,7 @@ function App() {
       setLastName('')
       setChoice('')
       setNotes('')
-      setMessage(`Your burrito order has been saved! Order #${data.id}. YOUR PRIVATE EDIT CODE: ${data.editCode}. Save this code to edit your order later.`)
+      setMessage(`Your burrito order has been saved! Order #${data.id}.`)
 
     } catch (error) {
       setMessage(error.message || 'Something went wrong. Please try again.')
@@ -455,106 +383,6 @@ function App() {
           <p className="form-footnote">ONE PERSON · ONE BURRITO · ONE GREAT PARTY</p>
         </form>
 
-        {editingOrder && (
-          <div className="edit-modal-backdrop">
-            <section className="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-dialog-title">
-              <button
-                className="edit-close"
-                type="button"
-                aria-label="Close edit dialog"
-                onClick={closeEditOrder}
-                disabled={verifyingEdit || savingEdit}
-              >
-                ×
-              </button>
-
-              <span className="eyebrow">CHANGE YOUR ORDER</span>
-              <h2 id="edit-dialog-title">
-                {editingOrder.saved ? 'Order updated.' : 'Edit your burrito.'}
-              </h2>
-
-              {editingOrder.saved ? (
-                <>
-                  <p>Your guest-list entry has been updated.</p>
-                  <button className="submit-button" type="button" onClick={closeEditOrder}>
-                    DONE
-                  </button>
-                </>
-              ) : !editingOrder.verified ? (
-                <>
-                  <p>Order for <strong>{editingOrder.name}</strong> · {editingOrder.choice}</p>
-                  <p>Enter the private edit code from your order confirmation.</p>
-                  <form onSubmit={verifyOrderEdit}>
-                    <div className="field">
-                      <label htmlFor="editCode">PRIVATE EDIT CODE</label>
-                      <input
-                        id="editCode"
-                        value={editCode}
-                        onChange={e => setEditCode(e.target.value)}
-                        placeholder="8-character code"
-                        maxLength={8}
-                        autoComplete="one-time-code"
-                        required
-                      />
-                    </div>
-                    {editMessage && <div className="message" role="status">{editMessage}</div>}
-                    <div className="edit-modal-actions">
-                      <button className="submit-button" type="submit" disabled={verifyingEdit}>
-                        {verifyingEdit ? 'CHECKING CODE...' : 'CONTINUE'}
-                      </button>
-                      <button className="secondary-button" type="button" onClick={closeEditOrder}>
-                        CANCEL
-                      </button>
-                    </div>
-                  </form>
-                </>
-              ) : (
-                <form onSubmit={saveOrderChanges}>
-                  <div className="form-fields">
-                    <div className="field">
-                      <label htmlFor="editName">NAME *</label>
-                      <input
-                        id="editName"
-                        value={editName}
-                        onChange={e => setEditName(e.target.value)}
-                        maxLength={80}
-                        required
-                      />
-                    </div>
-                    <div className="field">
-                      <label htmlFor="editChoice">BURRITO *</label>
-                      <select id="editChoice" value={editChoice}
-                        onChange={e => setEditChoice(e.target.value)} required>
-                        <option value="">Choose a burrito</option>
-                        {menu.map(item => (
-                          <option key={item.name} value={item.name}>{item.name}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="field">
-                      <label htmlFor="editNotes">SPECIAL INSTRUCTIONS / ALLERGIES</label>
-                      <textarea id="editNotes" value={editNotes}
-                        onChange={e => setEditNotes(e.target.value)}
-                        placeholder="Optional instructions" rows={3} maxLength={500} />
-                    </div>
-                  </div>
-
-                  {editMessage && <div className="message" role="status">{editMessage}</div>}
-
-                  <div className="edit-modal-actions">
-                    <button className="submit-button" type="submit" disabled={savingEdit}>
-                      {savingEdit ? 'SAVING CHANGES...' : 'SAVE CHANGES'}
-                    </button>
-                    <button className="secondary-button" type="button" onClick={closeEditOrder}>
-                      CANCEL
-                    </button>
-                  </div>
-                </form>
-              )}
-            </section>
-          </div>
-        )}
-
         <section className="roster">
           <div className="section-heading">
             <div>
@@ -600,18 +428,17 @@ function App() {
                   {order.notes && (
                     <span className="roster-notes">NOTE: {order.notes}</span>
                   )}
-                  {!Number(order.completed) && Boolean(Number(order.editable)) && (
-                    <button className="edit-button" type="button" onClick={() => openEditOrder(order)}>
-                      EDIT
-                    </button>
-                  )}
-                  {!Number(order.completed) && !Boolean(Number(order.editable)) && (
-                    <span className="edit-unavailable">EDIT UNAVAILABLE</span>
-                  )}
-                  {adminToken && !Number(order.completed) && (
-                    <button type="button" onClick={() => markOrderCompleted(order.id)}>
-                      MARK COMPLETED
-                    </button>
+                  {adminToken && (
+                    <>
+                      {!Number(order.completed) && (
+                        <button type="button" onClick={() => markOrderCompleted(order.id)}>
+                          MARK COMPLETED
+                        </button>
+                      )}
+                      <button className="delete-button" type="button" onClick={() => deleteOrder(order)}>
+                        DELETE
+                      </button>
+                    </>
                   )}
                 </div>
               ))
