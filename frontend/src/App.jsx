@@ -389,9 +389,9 @@ function App() {
 
       {page === 'menu' && !adminToken && <section className="hero">
         <div className="hero-content">
-          <span className="eyebrow">MISSION DISTRICT · SAN FRANCISCO</span>
-          <h1>Order from<br /><span>Pancho Villa.</span></h1>
-          <p>Choose a burrito from Pancho Villa's San Francisco menu and join the group order.</p>
+          <span className="eyebrow">GLIDE · TENDERLOIN · SAN FRANCISCO</span>
+          <h1>Holiday<br /><span>Burrito Party.</span></h1>
+          <p>Choose a burrito from Pancho Villa's San Francisco menu and join the Glide Tenderloin holiday group order.</p>
           <a href="#order" className="hero-button">CHOOSE YOUR BURRITO ↓</a>
         </div>
         <div className="hero-art">
