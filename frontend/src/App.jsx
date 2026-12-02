@@ -395,7 +395,7 @@ function App() {
         </details>
       </section>}
 
-      {page === 'menu' && <section className="hero">
+      {page === 'menu' && !adminToken && <section className="hero">
         <div className="hero-content">
           <span className="eyebrow">MISSION DISTRICT · SAN FRANCISCO</span>
           <h1>Order from<br /><span>Pancho Villa.</span></h1>
@@ -411,7 +411,7 @@ function App() {
       </section>}
 
       <section className="content" id="order">
-        {page === 'menu' ? (
+        {!adminToken && page === 'menu' ? (
           <>
             {message && <div className="message" role="status">{message}</div>}
             <div className="section-heading">
@@ -423,7 +423,7 @@ function App() {
               <span className="menu-count">{menu.length} OPTIONS</span>
             </div>
           </>
-        ) : (
+        ) : !adminToken && (
           <div className="section-heading customize-page-heading">
             <div>
               <span className="eyebrow">YOUR BURRITO · STEP 2 OF 2</span>
@@ -433,7 +433,7 @@ function App() {
           </div>
         )}
 
-        <form className="order-card" onSubmit={submitOrder}>
+        {!adminToken && <form className="order-card" onSubmit={submitOrder}>
           {page === 'menu' ? <div className="menu-grid">
             {menu.map((item, index) => (
               <button
@@ -603,14 +603,14 @@ function App() {
           <p className="form-footnote">ONE PERSON · ONE BURRITO · PANCHO VILLA, SAN FRANCISCO</p>
             </>
           )}
-        </form>
+        </form>}
 
         {page === 'menu' && <section className="roster">
           <div className="section-heading">
             <div>
               <span className="eyebrow">GROUP ORDER</span>
               <h2>Who's ordering?</h2>
-              <p>See which burritos everyone has chosen.</p>
+              <p>{adminToken ? 'Review orders and manage the group order.' : 'See which burritos everyone has chosen.'}</p>
             </div>
             <div className="total-count">
               <strong>{orders.length}</strong>
@@ -637,7 +637,7 @@ function App() {
             {loadingOrders ? (
               <p className="empty-state">Loading guest list...</p>
             ) : orders.length === 0 ? (
-              <p className="empty-state">No burritos chosen yet. Start the group order!</p>
+              <p className="empty-state">{adminToken ? 'No orders yet.' : 'No burritos chosen yet. Start the group order!'}</p>
             ) : (
               orders.map((order, index) => (
                 <div className="roster-row" key={order.id}>
