@@ -149,6 +149,31 @@ function App() {
     }
   }
 
+  async function finalizeAllOrders() {
+    if (orders.length === 0 || orders.every(order => Number(order.completed))) {
+      setAdminMessage('There are no pending orders to finalize.')
+      return
+    }
+
+    const pendingCount = orders.filter(order => !Number(order.completed)).length
+    if (!window.confirm(`Mark all ${pendingCount} pending orders as completed?`)) return
+
+    setAdminMessage('')
+    try {
+      const response = await fetch('/api/admin/orders/finalize-all', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminToken}` }
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || 'Could not finalize orders.')
+
+      setOrders(current => current.map(order => ({ ...order, completed: 1 })))
+      setAdminMessage(`${data.finalized} order${data.finalized === 1 ? '' : 's'} finalized.`)
+    } catch (error) {
+      setAdminMessage(error.message)
+    }
+  }
+
   async function deleteOrder(order) {
     const confirmed = window.confirm(
       `Delete order #${order.id} for ${order.name}? This cannot be undone.`
@@ -252,6 +277,9 @@ function App() {
             {adminToken ? (
               <>
                 <strong>Admin access enabled</strong>
+                <button type="button" className="submit-button" onClick={finalizeAllOrders}>
+                  FINALIZE ALL ORDERS
+                </button>
                 <button type="button" className="submit-button" onClick={exportOrders}>
                   EXPORT ORDERS CSV
                 </button>

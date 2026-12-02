@@ -144,6 +144,18 @@ app.post('/api/admin/orders/:id/complete', requireAdmin, async (req, res) => {
   }
 })
 
+app.post('/api/admin/orders/finalize-all', requireAdmin, async (req, res) => {
+  try {
+    const [result] = await pool.query(
+      'UPDATE orders SET completed = 1 WHERE completed = 0'
+    )
+    res.json({ success: true, finalized: result.affectedRows })
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ error: 'Could not finalize orders.' })
+  }
+})
+
 app.delete('/api/admin/orders/:id', requireAdmin, async (req, res) => {
   const id = Number(req.params.id)
 
