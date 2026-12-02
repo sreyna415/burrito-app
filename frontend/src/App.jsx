@@ -34,7 +34,21 @@ const meatChoiceBurritos = new Set([
   'Just The Meat Burrito (All Meat)'
 ])
 
-const meatOptions = ['Chicken Asada', 'Spicy Chicken (red sauce)', 'Chile Verde Chicken', 'Other']
+const meatOptions = [
+  'Chicken Asada',
+  'Spicy Chicken (red sauce)',
+  'Chile Verde Chicken',
+  'Lengua (Beef Tongue)',
+  'Carne Asada Steak',
+  'Steak Fajitas',
+  'Chicken Fajitas',
+  'Chorizo',
+  'Chile Verde Pork (Green Sauce)',
+  'Al Pastor (bbq pork)',
+  'Carnitas Michoacanas',
+  'Tofu Primavera Rojo',
+  'Other'
+]
 const burritoAddOns = ['Make it super', 'Make it mojado', 'Extra cheese', 'Extra guacamole', 'Extra sour cream', 'Extra lettuce', 'Extra tomato', 'Salsa on the side']
 
 function App() {
