@@ -22,17 +22,14 @@
 }
 
 .brand-icon { font-size: 27px; }
-.event-label, .menu-count {
+.menu-count {
   font-size: 10px;
   letter-spacing: 2px;
   color: #9b6747;
   font-weight: 800;
 }
 
-.restaurant-link {
-  text-decoration: none;
-}
-.restaurant-link:hover, footer a:hover { text-decoration: underline; }
+footer a:hover { text-decoration: underline; }
 
 .hero {
   background: #253e32;
@@ -320,7 +317,6 @@ footer a { color: #8b897f; text-decoration: none; }
 
 @media (max-width: 700px) {
   .page { padding: 0 16px; }
-  .event-label { font-size: 8px; }
   .hero { padding: 40px 25px; margin-bottom: 50px; }
   .hero-art { display: none; }
   .menu-grid { grid-template-columns: 1fr; }
