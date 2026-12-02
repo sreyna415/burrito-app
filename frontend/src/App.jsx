@@ -365,12 +365,6 @@ function App() {
             {adminToken ? (
               <>
                 <strong>Admin access enabled</strong>
-                <button type="button" className="submit-button" onClick={finalizeAllOrders}>
-                  FINALIZE ALL ORDERS
-                </button>
-                <button type="button" className="submit-button" onClick={exportOrders}>
-                  EXPORT ORDERS CSV
-                </button>
                 <button type="button" onClick={logoutAdmin}>
                   LOG OUT
                 </button>
@@ -391,6 +385,7 @@ function App() {
               </form>
             )}
           </div>
+
           {adminMessage && <p role="status">{adminMessage}</p>}
         </details>
       </section>}
@@ -628,7 +623,7 @@ function App() {
             ))}
           </div>
 
-          <div className="roster-list">
+          <div className={`roster-list ${adminToken ? 'admin-roster-list' : ''}`}>
             <div className="roster-header">
               <strong>PANCHO VILLA · ORDER LIST</strong>
               <span>{orders.length} PEOPLE</span>
@@ -666,6 +661,17 @@ function App() {
               ))
             )}
           </div>
+
+          {adminToken && (
+            <div className="admin-bottom-actions">
+              <button type="button" className="submit-button" onClick={finalizeAllOrders}>
+                FINALIZE ALL ORDERS
+              </button>
+              <button type="button" className="submit-button" onClick={exportOrders}>
+                EXPORT ORDERS CSV
+              </button>
+            </div>
+          )}
         </section>}
       </section>
 
